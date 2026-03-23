@@ -9,8 +9,10 @@ import { Toaster, toast } from "sonner";
 import {
   Heart,
   Shield,
+  Stethoscope,
   Scissors,
-  ShoppingBag,
+  FlaskConical,
+  Siren,
   Sparkles,
   Home,
   Phone,
@@ -19,7 +21,7 @@ import {
   Clock,
   Users,
   Award,
-  Store,
+  DollarSign,
   Menu,
   X,
   ChevronRight,
@@ -27,10 +29,8 @@ import {
   Instagram,
   Twitter,
   MessageCircle,
-  Pill,
-  Dog,
-  Package,
-  HandHeart,
+  Syringe,
+  Activity,
   Navigation,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -160,23 +160,23 @@ const staggerContainer = {
   viewport: { once: true },
 };
 
-// Services data - Updated for The Urban Pet
+// Services data
 const services = [
-  { icon: Scissors, title: "Pet Grooming", description: "Professional grooming services for your furry friends" },
-  { icon: ShoppingBag, title: "Pet Food & Nutrition", description: "Premium quality food for all pet types" },
-  { icon: Package, title: "Pet Accessories", description: "Collars, leashes, toys, and more" },
-  { icon: Pill, title: "Pet Medicines", description: "Essential healthcare products available" },
-  { icon: Sparkles, title: "Daily Pet Care Essentials", description: "Everything for your pet's daily needs" },
-  { icon: HandHeart, title: "Friendly In-Store Guidance", description: "Expert advice from our caring team" },
+  { icon: Stethoscope, title: "General Checkups", description: "Comprehensive wellness exams to keep your pets healthy" },
+  { icon: Syringe, title: "Vaccinations", description: "Complete vaccination programs for disease prevention" },
+  { icon: FlaskConical, title: "Pet Diagnostics", description: "Advanced lab testing and diagnostic imaging" },
+  { icon: Siren, title: "Emergency Care", description: "24/7 emergency services for critical situations" },
+  { icon: Heart, title: "Surgery Support", description: "State-of-the-art surgical procedures and care" },
+  { icon: Shield, title: "Preventive Care", description: "Proactive health management for your pets" },
 ];
 
-// Contact info - Updated for The Urban Pet
+// Contact info
 const contactInfo = {
-  address: "Bhoomi, #149 2nd Cross Rd, I Main Rd, Arekere MICO Layout 2nd Stage, Arekere, Bengaluru, Karnataka 560076",
-  phone: "080 4959 5506",
-  email: "info@theurbanpet.in",
-  whatsapp: "918049595506",
-  hours: "Open daily, closes at 9 PM",
+  address: "967, BTM 4th Stage, 1st Block, Kodichikkanahalli, DUO Layout, BDA Layout BTM 4th Stage, Bengaluru, Karnataka 560076",
+  phone: "07676 53305",
+  email: "info@cosmoscompanioncare.com",
+  whatsapp: "917676533305",
+  hours: "Open 24 Hours",
 };
 
 // Navbar Component
@@ -207,10 +207,10 @@ const Navbar = () => {
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3" data-testid="logo">
             <div className="w-10 h-10 rounded-xl bg-[#1E5BBF] flex items-center justify-center">
-              <Store className="w-6 h-6 text-white" />
+              <Heart className="w-6 h-6 text-white" />
             </div>
-            <span className="text-xl font-bold text-[#1A1A1A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              The Urban Pet
+            <span className="text-lg md:text-xl font-bold text-[#1A1A1A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+              Cosmos Companion Care
             </span>
           </a>
 
@@ -226,8 +226,8 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <a href={`tel:${contactInfo.phone}`} data-testid="nav-call-now">
-              <Button className="btn-primary">Call Now</Button>
+            <a href="#appointment" data-testid="nav-book-appointment">
+              <Button className="btn-primary">Book Appointment</Button>
             </a>
           </div>
 
@@ -264,8 +264,8 @@ const Navbar = () => {
                   {link.name}
                 </a>
               ))}
-              <a href={`tel:${contactInfo.phone}`} onClick={() => setMobileMenuOpen(false)}>
-                <Button className="btn-primary w-full">Call Now</Button>
+              <a href="#appointment" onClick={() => setMobileMenuOpen(false)}>
+                <Button className="btn-primary w-full">Book Appointment</Button>
               </a>
             </div>
           </motion.div>
@@ -275,7 +275,7 @@ const Navbar = () => {
   );
 };
 
-// Hero Section - Updated for The Urban Pet
+// Hero Section
 const HeroSection = () => {
   return (
     <section
@@ -293,26 +293,26 @@ const HeroSection = () => {
           {/* Text Content */}
           <motion.div {...fadeInUp} className="text-left">
             <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-6">
-              Your Neighborhood Pet Store
+              24/7 Veterinary Hospital
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1A1A1A] leading-tight mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Caring Pet Grooming &{" "}
-              <span className="gradient-text">Essentials</span> in Arekere
+              24/7 Trusted{" "}
+              <span className="gradient-text">Veterinary Care</span> in BTM Layout
             </h1>
             <p className="text-lg text-[#64748B] mb-8 max-w-lg">
-              From grooming and nutrition to medicines and accessories, The Urban Pet is your trusted neighborhood destination for everyday pet care.
+              Expert care for your pets anytime, day or night. From routine checkups to emergency treatments, Cosmos Companion Care 24x7 is always here for your furry family members.
             </p>
             <div className="flex flex-wrap gap-4">
-              <a href={`tel:${contactInfo.phone}`} data-testid="hero-call-btn">
+              <a href="#appointment" data-testid="hero-book-btn">
                 <Button className="btn-primary flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  Call Now
+                  Book Appointment
+                  <ChevronRight className="w-4 h-4" />
                 </Button>
               </a>
-              <a href="https://maps.google.com/?q=The+Urban+Pet+Arekere+Bengaluru" target="_blank" rel="noopener noreferrer" data-testid="hero-directions-btn">
+              <a href={`tel:${contactInfo.phone}`} data-testid="hero-call-btn">
                 <Button className="btn-outline flex items-center gap-2">
-                  <Navigation className="w-4 h-4" />
-                  Get Directions
+                  <Phone className="w-4 h-4" />
+                  Call Now
                 </Button>
               </a>
             </div>
@@ -320,18 +320,18 @@ const HeroSection = () => {
             {/* Trust badges */}
             <div className="flex items-center gap-6 mt-10 pt-10 border-t border-gray-100">
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">4.5</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">4.9</div>
                 <div className="text-sm text-[#64748B]">Star Rating</div>
               </div>
               <div className="w-px h-12 bg-gray-200" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">720+</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">370+</div>
                 <div className="text-sm text-[#64748B]">Google Reviews</div>
               </div>
               <div className="w-px h-12 bg-gray-200" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">Arekere</div>
-                <div className="text-sm text-[#64748B]">Bengaluru</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">24/7</div>
+                <div className="text-sm text-[#64748B]">Emergency Care</div>
               </div>
             </div>
 
@@ -339,9 +339,9 @@ const HeroSection = () => {
             <div className="flex items-center gap-3 mt-6 bg-white rounded-full px-5 py-3 shadow-md w-fit">
               <div className="flex items-center gap-1">
                 <span className="text-yellow-500 text-lg">★</span>
-                <span className="font-bold text-[#1A1A1A]">4.5</span>
+                <span className="font-bold text-[#1A1A1A]">4.9</span>
               </div>
-              <div className="text-sm text-[#64748B]">Based on 720+ Google Reviews</div>
+              <div className="text-sm text-[#64748B]">Based on 370+ Google Reviews</div>
             </div>
           </motion.div>
 
@@ -373,8 +373,8 @@ const HeroSection = () => {
             {/* Main Image */}
             <div className="relative z-10 mt-4">
               <img
-                src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&h=700&fit=crop&crop=center"
-                alt="Pet grooming and care"
+                src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&h=700&fit=crop&crop=center"
+                alt="Veterinarian caring for a pet"
                 className="w-[320px] h-[400px] md:w-[360px] md:h-[450px] lg:w-[400px] lg:h-[500px] object-cover object-center rounded-3xl"
                 data-testid="hero-image"
               />
@@ -405,7 +405,7 @@ const HeroSection = () => {
               <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-4 border-white shadow-[0_10px_25px_rgba(0,0,0,0.08)] overflow-hidden bg-white">
                 <img
                   src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=200&h=200&fit=crop&crop=face"
-                  alt="Happy Pet"
+                  alt="Golden Retriever"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -431,21 +431,21 @@ const GoogleReviewsSection = () => {
   
   const reviews = [
     {
-      name: "Priya M",
+      name: "Vikram R",
       rating: 5,
-      text: "Good service and worth the price for your furry friends' grooming. The staff is very friendly and takes great care of pets.",
+      text: "Good service and best staff, can rely on the doctor's advice. They handled my dog's emergency with great care and professionalism.",
       avatar: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=200&fit=crop&crop=face"
     },
     {
-      name: "Rahul K",
+      name: "Priya S",
       rating: 5,
-      text: "Great place for buying pet-related items including medicines, food, and accessories. They have everything you need for your pets!",
+      text: "Highly recommend this place for pet care in South Bangalore. The 24/7 availability is a blessing for pet parents. Very caring staff.",
       avatar: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=200&fit=crop&crop=face"
     },
     {
-      name: "Anita S",
+      name: "Arjun M",
       rating: 5,
-      text: "The Urban Pet has become our go-to store for all pet needs. Quality products, reasonable prices, and excellent customer service.",
+      text: "Best experience, value for money. The doctors are knowledgeable and treat pets with genuine care. My cat loves visiting here!",
       avatar: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=200&h=200&fit=crop&crop=face"
     }
   ];
@@ -477,14 +477,14 @@ const GoogleReviewsSection = () => {
                 Google Reviews
               </h2>
               <p className="text-[#64748B] text-base md:text-lg">
-                Trusted by pet parents across Arekere
+                Trusted by pet parents across BTM Layout
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 bg-white px-5 py-3 rounded-full shadow-lg border border-[#EAF2FF] hover:shadow-xl transition-shadow duration-300">
             <span className="text-yellow-500 text-xl">★</span>
-            <span className="text-2xl font-bold text-[#1A1A1A]">4.5</span>
+            <span className="text-2xl font-bold text-[#1A1A1A]">4.9</span>
             <div className="w-6 h-6">
               <svg viewBox="0 0 24 24" className="w-full h-full">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -493,7 +493,7 @@ const GoogleReviewsSection = () => {
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
               </svg>
             </div>
-            <span className="text-[#64748B] text-sm font-medium">720+ Ratings</span>
+            <span className="text-[#64748B] text-sm font-medium">370+ Ratings</span>
           </div>
         </motion.div>
 
@@ -558,7 +558,7 @@ const GoogleReviewsSection = () => {
   );
 };
 
-// About Section - Updated for The Urban Pet
+// About Section
 const AboutSection = () => {
   return (
     <section id="about" className="py-20 md:py-32 bg-white" data-testid="about-section">
@@ -574,8 +574,8 @@ const AboutSection = () => {
           >
             <div className="rounded-3xl overflow-hidden shadow-xl">
               <img
-                src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&h=600&fit=crop"
-                alt="Pet store interior"
+                src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=800&h=600&fit=crop"
+                alt="Veterinary team caring for pets"
                 className="w-full h-[450px] object-cover"
                 data-testid="about-image"
               />
@@ -589,13 +589,13 @@ const AboutSection = () => {
               About Us
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              About The Urban Pet
+              About Cosmos Companion Care
             </h2>
             <p className="text-[#64748B] text-lg leading-relaxed mb-6">
-              Located in the heart of Arekere, Bengaluru, The Urban Pet is your trusted neighborhood destination for all things pet care. We're passionate about helping pet parents provide the best for their furry companions.
+              At Cosmos Companion Care 24x7, we understand that your pets are family. Located in the heart of BTM Layout, Bengaluru, our veterinary hospital provides round-the-clock medical care with experienced doctors and modern facilities.
             </p>
             <p className="text-[#64748B] text-lg leading-relaxed mb-8">
-              From professional grooming services to premium pet food, medicines, accessories, and daily essentials – we've got everything your pet needs under one roof. Our friendly team is always ready to offer expert guidance and personalized recommendations.
+              From routine wellness checkups to emergency treatments, our compassionate team is dedicated to ensuring your furry companions receive the best care possible. We've earned the trust of pet parents across South Bangalore through our commitment to excellence and genuine love for animals.
             </p>
             <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-3">
@@ -603,17 +603,17 @@ const AboutSection = () => {
                   <Award className="w-6 h-6 text-[#1E5BBF]" />
                 </div>
                 <div>
-                  <div className="font-semibold text-[#1A1A1A]">Quality</div>
-                  <div className="text-sm text-[#64748B]">Products</div>
+                  <div className="font-semibold text-[#1A1A1A]">Experienced</div>
+                  <div className="text-sm text-[#64748B]">Doctors</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-[#EAF2FF] flex items-center justify-center">
-                  <Heart className="w-6 h-6 text-[#1E5BBF]" />
+                  <Clock className="w-6 h-6 text-[#1E5BBF]" />
                 </div>
                 <div>
-                  <div className="font-semibold text-[#1A1A1A]">Pet-Focused</div>
-                  <div className="text-sm text-[#64748B]">Care</div>
+                  <div className="font-semibold text-[#1A1A1A]">24/7</div>
+                  <div className="text-sm text-[#64748B]">Available</div>
                 </div>
               </div>
             </div>
@@ -635,10 +635,10 @@ const ServicesSection = () => {
             What We Offer
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Our Services
+            Our Veterinary Services
           </h2>
           <p className="text-[#64748B] text-lg max-w-2xl mx-auto">
-            Everything your pet needs for a happy and healthy life, all in one place.
+            Comprehensive healthcare services for your beloved pets, available 24/7.
           </p>
         </motion.div>
 
@@ -682,28 +682,28 @@ const WhyChooseUsSection = () => {
         {/* Header */}
         <motion.div {...fadeInUp} className="text-center mb-14 md:mb-20">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Why Choose The Urban Pet?
+            Why Choose Cosmos Companion Care?
           </h2>
           <p className="text-[#64748B] text-base md:text-lg max-w-xl mx-auto mb-8">
-            Your one-stop destination for pet grooming, food, accessories, and everyday essentials.
+            Trusted 24/7 veterinary care with experienced doctors and modern facilities.
           </p>
           
           {/* Pill Badges */}
           <div className="flex flex-wrap justify-center gap-4">
             <div className="flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100">
               <span className="text-yellow-500 text-lg">★</span>
-              <span className="font-bold text-[#1A1A1A]">4.5</span>
+              <span className="font-bold text-[#1A1A1A]">4.9</span>
               <svg viewBox="0 0 24 24" className="w-5 h-5">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
               </svg>
-              <span className="text-[#1A1A1A] text-sm font-medium">720+ Ratings</span>
+              <span className="text-[#1A1A1A] text-sm font-medium">370+ Ratings</span>
             </div>
             <div className="flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100">
-              <span className="font-bold text-[#1A1A1A]">Arekere</span>
-              <span className="text-[#1A1A1A] text-sm font-medium">Bengaluru</span>
+              <span className="font-bold text-[#1E5BBF]">24/7</span>
+              <span className="text-[#1A1A1A] text-sm font-medium">Emergency Support</span>
             </div>
           </div>
         </motion.div>
@@ -769,48 +769,33 @@ const WhyChooseUsSection = () => {
                 </div>
               </div>
 
-              {/* Orbit Item - Top */}
-              <div 
-                className="absolute flex flex-col items-center"
-                style={{ left: '50%', top: '0', transform: 'translateX(-50%)' }}
-              >
+              {/* Orbit Items */}
+              <div className="absolute flex flex-col items-center" style={{ left: '50%', top: '0', transform: 'translateX(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
-                  <Store className="w-6 h-6 text-[#D97706]" />
+                  <Clock className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Trusted Local<br/>Pet Destination</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">24/7<br/>Support</p>
               </div>
 
-              {/* Orbit Item - Right */}
-              <div 
-                className="absolute flex flex-col items-center"
-                style={{ right: '0', top: '50%', transform: 'translateY(-50%)' }}
-              >
+              <div className="absolute flex flex-col items-center" style={{ right: '0', top: '50%', transform: 'translateY(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
-                  <Award className="w-6 h-6 text-[#D97706]" />
+                  <Users className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Quality<br/>Products</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Experienced<br/>Doctors</p>
               </div>
 
-              {/* Orbit Item - Bottom */}
-              <div 
-                className="absolute flex flex-col items-center"
-                style={{ left: '50%', bottom: '0', transform: 'translateX(-50%)' }}
-              >
+              <div className="absolute flex flex-col items-center" style={{ left: '50%', bottom: '0', transform: 'translateX(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
                   <Heart className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Caring<br/>Experience</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Compassionate<br/>Care</p>
               </div>
 
-              {/* Orbit Item - Left */}
-              <div 
-                className="absolute flex flex-col items-center"
-                style={{ left: '0', top: '50%', transform: 'translateY(-50%)' }}
-              >
+              <div className="absolute flex flex-col items-center" style={{ left: '0', top: '50%', transform: 'translateY(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
                   <MapPin className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Convenient<br/>Location</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">BTM Layout<br/>Location</p>
               </div>
             </div>
           </motion.div>
@@ -830,36 +815,27 @@ const WhyChooseUsSection = () => {
             <div className="flex flex-col gap-6 relative z-10" style={{ width: '320px' }}>
               <div className="relative flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
-                <div 
-                  className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition-all duration-300 flex-1"
-                  style={{ transform: 'rotate(-2deg)' }}
-                >
+                <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(-2deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    Your <span className="font-bold">one-stop solution</span> for grooming and essentials
+                    <span className="font-bold">Round-the-clock emergency</span> veterinary support
                   </p>
                 </div>
               </div>
 
               <div className="relative flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
-                <div 
-                  className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition-all duration-300 flex-1"
-                  style={{ transform: 'rotate(2deg)' }}
-                >
+                <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(2deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    <span className="font-bold">Premium quality</span> pet food, medicines & accessories
+                    <span className="font-bold">Advanced medical facilities</span> and diagnostics
                   </p>
                 </div>
               </div>
 
               <div className="relative flex items-center gap-4">
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
-                <div 
-                  className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition-all duration-300 flex-1"
-                  style={{ transform: 'rotate(-1deg)' }}
-                >
+                <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(-1deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    <span className="font-bold">Friendly expert guidance</span> for all pet care needs
+                    <span className="font-bold">Trusted by 370+</span> pet parents in BTM Layout
                   </p>
                 </div>
               </div>
@@ -871,13 +847,13 @@ const WhyChooseUsSection = () => {
   );
 };
 
-// Gallery Section - Store Highlights
+// Gallery Section
 const GallerySection = () => {
   const galleryImages = [
-    { src: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop", alt: "Pet Grooming", label: "Professional Grooming" },
-    { src: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop", alt: "Pet Products", label: "Quality Products" },
-    { src: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&h=300&fit=crop", alt: "Happy Pets", label: "Happy Pets" },
-    { src: "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?w=400&h=300&fit=crop", alt: "Pet Accessories", label: "Pet Accessories" },
+    { src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=300&fit=crop", alt: "Clinic Interior", label: "Modern Facility" },
+    { src: "https://images.unsplash.com/photo-1612531386530-97286d97c2d2?w=400&h=300&fit=crop", alt: "Treatment Area", label: "Treatment Room" },
+    { src: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=400&h=300&fit=crop", alt: "Vet with Pet", label: "Expert Care" },
+    { src: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&h=300&fit=crop", alt: "Happy Pets", label: "Happy Patients" },
   ];
 
   return (
@@ -885,13 +861,13 @@ const GallerySection = () => {
       <div className="container-custom">
         <motion.div {...fadeInUp} className="text-center mb-12">
           <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-6">
-            Our Store
+            Our Clinic
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Store Highlights
+            Clinic Highlights
           </h2>
           <p className="text-[#64748B] text-lg max-w-2xl mx-auto">
-            Take a peek inside The Urban Pet and see what we have to offer.
+            Take a look inside our modern veterinary facility in BTM Layout.
           </p>
         </motion.div>
 
@@ -924,13 +900,179 @@ const GallerySection = () => {
   );
 };
 
+// Appointment Section
+const AppointmentSection = () => {
+  const [date, setDate] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(appointmentSchema),
+  });
+
+  const onSubmit = async (data) => {
+    setIsSubmitting(true);
+    try {
+      await axios.post(`${API}/appointments`, data);
+      toast.success("Appointment booked successfully! We'll contact you soon.");
+      reset();
+      setDate(null);
+    } catch (error) {
+      toast.error("Failed to book appointment. Please try again.");
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="appointment" className="py-16 md:py-24 bg-gradient-to-b from-white to-[#F5F9FF] relative overflow-hidden" data-testid="appointment-section">
+      <div className="container-custom">
+        <motion.div {...fadeInUp} className="text-center mb-10 lg:text-left lg:ml-[35%]">
+          <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-5">
+            Get Started
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            Book an Appointment
+          </h2>
+          <p className="text-[#64748B] text-base md:text-lg">
+            Schedule a visit for your pet. We're available 24/7.
+          </p>
+        </motion.div>
+
+        <div className="flex flex-col lg:flex-row items-stretch">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative lg:w-[35%] flex flex-col items-center lg:items-start"
+          >
+            <div className="absolute w-[300px] h-[400px] md:w-[350px] md:h-[480px] bg-[#E8F1FC] rounded-[50%_50%_50%_50%/40%_40%_60%_60%] -z-10 left-1/2 lg:left-0 transform -translate-x-1/2 lg:translate-x-0 lg:-left-8 top-0" />
+            
+            <img
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=500&fit=crop&crop=face"
+              alt="Happy dog"
+              className="w-[280px] h-[380px] md:w-[320px] md:h-[440px] lg:w-[360px] lg:h-[480px] object-cover rounded-3xl relative z-10"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="lg:w-[65%] w-full mt-8 lg:mt-0 lg:pl-8"
+          >
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" data-testid="appointment-form">
+              <div className="grid md:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Full Name *</label>
+                  <Input {...register("full_name")} placeholder="John Doe" className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white" data-testid="input-full-name" />
+                  {errors.full_name && <p className="text-red-500 text-sm mt-1">{errors.full_name.message}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Phone Number *</label>
+                  <Input {...register("phone")} placeholder="07676 53305" className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white" data-testid="input-phone" />
+                  {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Pet Type *</label>
+                  <Select onValueChange={(value) => setValue("pet_type", value)}>
+                    <SelectTrigger className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white h-auto" data-testid="select-pet-type">
+                      <SelectValue placeholder="Select pet type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="dog">Dog</SelectItem>
+                      <SelectItem value="cat">Cat</SelectItem>
+                      <SelectItem value="bird">Bird</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.pet_type && <p className="text-red-500 text-sm mt-1">{errors.pet_type.message}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Service Required *</label>
+                  <Select onValueChange={(value) => setValue("service", value)}>
+                    <SelectTrigger className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white h-auto" data-testid="select-service">
+                      <SelectValue placeholder="Select service" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="checkup">General Checkup</SelectItem>
+                      <SelectItem value="vaccination">Vaccination</SelectItem>
+                      <SelectItem value="diagnostics">Diagnostics</SelectItem>
+                      <SelectItem value="emergency">Emergency Care</SelectItem>
+                      <SelectItem value="surgery">Surgery</SelectItem>
+                      <SelectItem value="preventive">Preventive Care</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.service && <p className="text-red-500 text-sm mt-1">{errors.service.message}</p>}
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Preferred Date *</label>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button type="button" variant="outline" className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white justify-start text-left font-normal h-auto" data-testid="select-date">
+                        <Clock className="mr-2 h-4 w-4 text-gray-400" />
+                        <span className={date ? "text-[#1A1A1A]" : "text-gray-400"}>
+                          {date ? format(date, "PPP") : "Pick a date"}
+                        </span>
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={(selectedDate) => {
+                          if (selectedDate) {
+                            setDate(selectedDate);
+                            setValue("preferred_date", format(selectedDate, "yyyy-MM-dd"), { shouldValidate: true });
+                          }
+                        }}
+                        disabled={(d) => {
+                          const today = new Date();
+                          today.setHours(0, 0, 0, 0);
+                          return d < today;
+                        }}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  {errors.preferred_date && <p className="text-red-500 text-sm mt-1">{errors.preferred_date.message}</p>}
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Additional Message</label>
+                  <Textarea {...register("message")} placeholder="Tell us about your pet..." className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white min-h-[100px]" data-testid="input-message" />
+                </div>
+              </div>
+
+              <Button type="submit" className="w-full md:w-auto md:px-10 bg-[#1E5BBF] hover:bg-[#164A99] text-white py-3 rounded-full font-medium" disabled={isSubmitting} data-testid="submit-appointment">
+                {isSubmitting ? "Submitting..." : "Book Appointment"}
+              </Button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // Contact Section
 const ContactSection = () => {
   return (
     <section id="contact" className="py-20 md:py-32 bg-[#F8FAFC]" data-testid="contact-section">
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
           <motion.div {...fadeInUp}>
             <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-6">
               Visit Us
@@ -939,7 +1081,7 @@ const ContactSection = () => {
               Contact Us
             </h2>
             <p className="text-[#64748B] text-lg mb-8">
-              Drop by our store in Arekere or give us a call. We're here to help with all your pet care needs!
+              We're here for your pets 24/7. Visit us in BTM Layout or give us a call anytime.
             </p>
 
             <div className="space-y-6">
@@ -959,9 +1101,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-[#1A1A1A] mb-1">Phone</h4>
-                  <a href={`tel:${contactInfo.phone}`} className="text-[#1E5BBF] hover:underline">
-                    {contactInfo.phone}
-                  </a>
+                  <a href={`tel:${contactInfo.phone}`} className="text-[#1E5BBF] hover:underline">{contactInfo.phone}</a>
                 </div>
               </div>
 
@@ -976,23 +1116,22 @@ const ContactSection = () => {
               </div>
 
               <div className="flex gap-4 mt-8">
-                <a href={`tel:${contactInfo.phone}`}>
+                <a href="#appointment">
                   <Button className="btn-primary flex items-center gap-2">
-                    <Phone className="w-4 h-4" />
-                    Call Now
+                    Book Appointment
+                    <ChevronRight className="w-4 h-4" />
                   </Button>
                 </a>
-                <a href="https://maps.google.com/?q=The+Urban+Pet+Arekere+Bengaluru" target="_blank" rel="noopener noreferrer">
+                <a href={`tel:${contactInfo.phone}`}>
                   <Button className="btn-outline flex items-center gap-2">
-                    <Navigation className="w-4 h-4" />
-                    Get Directions
+                    <Phone className="w-4 h-4" />
+                    Call Now
                   </Button>
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Map */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -1001,14 +1140,14 @@ const ContactSection = () => {
             className="rounded-3xl overflow-hidden shadow-xl h-[400px] lg:h-full min-h-[400px]"
           >
             <iframe
-              src="https://maps.google.com/maps?q=The+Urban+Pet+Arekere+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Cosmos+Companion+Care+BTM+Layout+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Store Location"
+              title="Clinic Location"
               data-testid="google-map"
             />
           </motion.div>
@@ -1027,12 +1166,7 @@ const Footer = () => {
     { name: "Contact", href: "#contact" },
   ];
 
-  const serviceLinks = [
-    "Pet Grooming",
-    "Pet Food",
-    "Pet Accessories",
-    "Pet Medicines",
-  ];
+  const serviceLinks = ["General Checkups", "Vaccinations", "Emergency Care", "Surgery"];
 
   return (
     <footer className="bg-[#1E5BBF] text-white py-16 relative overflow-hidden" data-testid="footer">
@@ -1040,56 +1174,42 @@ const Footer = () => {
       
       <div className="container-custom relative z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                <Store className="w-6 h-6 text-[#1E5BBF]" />
+                <Heart className="w-6 h-6 text-[#1E5BBF]" />
               </div>
-              <span className="text-xl font-bold" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                The Urban Pet
+              <span className="text-lg font-bold" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                Cosmos Companion Care
               </span>
             </div>
             <p className="text-white/80 text-sm leading-relaxed">
-              Your trusted neighborhood destination for pet grooming, food, accessories, and everyday care essentials in Arekere, Bengaluru.
+              24/7 veterinary care in BTM Layout, Bengaluru. Expert doctors, emergency support, and compassionate treatment for your beloved pets.
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Quick Links
-            </h4>
+            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="footer-link text-sm">
-                    {link.name}
-                  </a>
+                  <a href={link.href} className="footer-link text-sm">{link.name}</a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Services
-            </h4>
+            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>Services</h4>
             <ul className="space-y-3">
               {serviceLinks.map((service) => (
-                <li key={service}>
-                  <span className="text-white/80 text-sm">{service}</span>
-                </li>
+                <li key={service}><span className="text-white/80 text-sm">{service}</span></li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Contact Info
-            </h4>
+            <h4 className="font-semibold text-lg mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>Contact Info</h4>
             <ul className="space-y-3 text-sm text-white/80">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
@@ -1105,31 +1225,19 @@ const Footer = () => {
               </li>
             </ul>
 
-            {/* Social Icons */}
             <div className="flex gap-4 mt-6">
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                data-testid="social-facebook"
-              >
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" data-testid="social-facebook">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                data-testid="social-instagram"
-              >
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors" data-testid="social-instagram">
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Copyright */}
         <div className="border-t border-white/20 mt-12 pt-8 text-center">
-          <p className="text-white/80 text-sm">
-            © 2026 The Urban Pet. All Rights Reserved.
-          </p>
+          <p className="text-white/80 text-sm">© 2026 Cosmos Companion Care 24x7. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
@@ -1168,6 +1276,7 @@ function App() {
         <ServicesSection />
         <WhyChooseUsSection />
         <GallerySection />
+        <AppointmentSection />
         <ContactSection />
       </main>
       <Footer />
