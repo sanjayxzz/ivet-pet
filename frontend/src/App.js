@@ -32,6 +32,9 @@ import {
   Syringe,
   Activity,
   Navigation,
+  ShoppingBag,
+  Pill,
+  PawPrint as PawIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -162,21 +165,23 @@ const staggerContainer = {
 
 // Services data
 const services = [
-  { icon: Stethoscope, title: "General Checkups", description: "Comprehensive wellness exams to keep your pets healthy" },
-  { icon: Syringe, title: "Vaccinations", description: "Complete vaccination programs for disease prevention" },
-  { icon: FlaskConical, title: "Pet Diagnostics", description: "Advanced lab testing and diagnostic imaging" },
-  { icon: Siren, title: "Emergency Care", description: "24/7 emergency services for critical situations" },
-  { icon: Heart, title: "Surgery Support", description: "State-of-the-art surgical procedures and care" },
-  { icon: Shield, title: "Preventive Care", description: "Proactive health management for your pets" },
+  { icon: Stethoscope, title: "Veterinary Consultations", description: "Expert consultations for all your pet health concerns and wellness checks" },
+  { icon: Syringe, title: "Vaccinations & Treatments", description: "Comprehensive vaccination programs and medical treatments for your pets" },
+  { icon: Scissors, title: "Pet Grooming", description: "Professional grooming services to keep your pets looking and feeling their best" },
+  { icon: ShoppingBag, title: "Pet Food & Nutrition", description: "Premium quality pet food and dietary supplements for optimal health" },
+  { icon: Heart, title: "Pet Accessories", description: "Wide range of accessories, toys, and essentials for your furry friends" },
+  { icon: Pill, title: "Medicines & Health Support", description: "Quality medicines and health supplements for complete pet care" },
 ];
 
 // Contact info
 const contactInfo = {
-  address: "967, BTM 4th Stage, 1st Block, Kodichikkanahalli, DUO Layout, BDA Layout BTM 4th Stage, Bengaluru, Karnataka 560076",
-  phone: "07676 53305",
-  email: "info@cosmoscompanioncare.com",
-  whatsapp: "917676533305",
-  hours: "Open 24 Hours",
+  address: "Ground Floor, No: 1533, 33/2, Devarachikkanahalli Main Rd, opp. to Dmart, Maruthi Layout, Seenappa Layout, Bommanahalli, Bengaluru, Karnataka 560076",
+  phone: "076768 15571",
+  email: "info@ivetpetclinic.com",
+  whatsapp: "917676815571",
+  hours: "Open daily, closes at 9 PM",
+  googleMapsUrl: "https://maps.google.com/maps?q=i-Vet+Pet+Clinic+Bommanahalli+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Ground+Floor+No+1533+Devarachikkanahalli+Main+Rd+Bommanahalli+Bengaluru+Karnataka+560076",
 };
 
 // Navbar Component
@@ -210,7 +215,7 @@ const Navbar = () => {
               <Heart className="w-6 h-6 text-white" />
             </div>
             <span className="text-lg md:text-xl font-bold text-[#1A1A1A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Cosmos Companion Care
+              i-Vet Pet Clinic & Pet Store
             </span>
           </a>
 
@@ -226,8 +231,11 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <a href="#appointment" data-testid="nav-book-appointment">
-              <Button className="btn-primary">Book Appointment</Button>
+            <a href={`tel:${contactInfo.phone}`} data-testid="nav-call-now">
+              <Button className="btn-primary flex items-center gap-2">
+                <Phone className="w-4 h-4" />
+                Call Now
+              </Button>
             </a>
           </div>
 
@@ -264,8 +272,11 @@ const Navbar = () => {
                   {link.name}
                 </a>
               ))}
-              <a href="#appointment" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="btn-primary w-full">Book Appointment</Button>
+              <a href={`tel:${contactInfo.phone}`} onClick={() => setMobileMenuOpen(false)}>
+                <Button className="btn-primary w-full flex items-center justify-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  Call Now
+                </Button>
               </a>
             </div>
           </motion.div>
@@ -293,26 +304,26 @@ const HeroSection = () => {
           {/* Text Content */}
           <motion.div {...fadeInUp} className="text-left">
             <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-6">
-              24/7 Veterinary Hospital
+              Pet Clinic & Store in Bommanahalli
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1A1A1A] leading-tight mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              24/7 Trusted{" "}
-              <span className="gradient-text">Veterinary Care</span> in BTM Layout
+              Complete{" "}
+              <span className="gradient-text">Pet Care & Grooming</span> in Bommanahalli
             </h1>
             <p className="text-lg text-[#64748B] mb-8 max-w-lg">
-              Expert care for your pets anytime, day or night. From routine checkups to emergency treatments, Cosmos Companion Care 24x7 is always here for your furry family members.
+              From veterinary care and grooming to food, medicines, and accessories, i-Vet Pet Clinic & Pet Store is your trusted one-stop destination for pet care in Bangalore.
             </p>
             <div className="flex flex-wrap gap-4">
-              <a href="#appointment" data-testid="hero-book-btn">
-                <Button className="btn-primary flex items-center gap-2">
-                  Book Appointment
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </a>
               <a href={`tel:${contactInfo.phone}`} data-testid="hero-call-btn">
-                <Button className="btn-outline flex items-center gap-2">
+                <Button className="btn-primary flex items-center gap-2">
                   <Phone className="w-4 h-4" />
                   Call Now
+                </Button>
+              </a>
+              <a href={contactInfo.directionsUrl} target="_blank" rel="noopener noreferrer" data-testid="hero-directions-btn">
+                <Button className="btn-outline flex items-center gap-2">
+                  <Navigation className="w-4 h-4" />
+                  Get Directions
                 </Button>
               </a>
             </div>
@@ -320,18 +331,18 @@ const HeroSection = () => {
             {/* Trust badges */}
             <div className="flex items-center gap-6 mt-10 pt-10 border-t border-gray-100">
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">4.9</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">4.7</div>
                 <div className="text-sm text-[#64748B]">Star Rating</div>
               </div>
               <div className="w-px h-12 bg-gray-200" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">370+</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">584</div>
                 <div className="text-sm text-[#64748B]">Google Reviews</div>
               </div>
               <div className="w-px h-12 bg-gray-200" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#1E5BBF]">24/7</div>
-                <div className="text-sm text-[#64748B]">Emergency Care</div>
+                <div className="text-2xl font-bold text-[#1E5BBF]">Complete</div>
+                <div className="text-sm text-[#64748B]">Pet Care</div>
               </div>
             </div>
 
@@ -339,9 +350,9 @@ const HeroSection = () => {
             <div className="flex items-center gap-3 mt-6 bg-white rounded-full px-5 py-3 shadow-md w-fit">
               <div className="flex items-center gap-1">
                 <span className="text-yellow-500 text-lg">★</span>
-                <span className="font-bold text-[#1A1A1A]">4.9</span>
+                <span className="font-bold text-[#1A1A1A]">4.7</span>
               </div>
-              <div className="text-sm text-[#64748B]">Based on 370+ Google Reviews</div>
+              <div className="text-sm text-[#64748B]">Based on 584 Google Reviews</div>
             </div>
           </motion.div>
 
@@ -373,8 +384,8 @@ const HeroSection = () => {
             {/* Main Image */}
             <div className="relative z-10 mt-4">
               <img
-                src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&h=700&fit=crop&crop=center"
-                alt="Veterinarian caring for a pet"
+                src="https://images.pexels.com/photos/6235124/pexels-photo-6235124.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                alt="Veterinarian caring for a pet at i-Vet Pet Clinic"
                 className="w-[320px] h-[400px] md:w-[360px] md:h-[450px] lg:w-[400px] lg:h-[500px] object-cover object-center rounded-3xl"
                 data-testid="hero-image"
               />
@@ -431,21 +442,21 @@ const GoogleReviewsSection = () => {
   
   const reviews = [
     {
-      name: "Vikram R",
+      name: "Priya M",
       rating: 5,
-      text: "Good service and best staff, can rely on the doctor's advice. They handled my dog's emergency with great care and professionalism.",
+      text: "Good doctors and friendly staff. The clinic is well-maintained and they take excellent care of pets. Highly recommend for anyone in Bommanahalli!",
       avatar: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=200&fit=crop&crop=face"
     },
     {
-      name: "Priya S",
+      name: "Rajesh K",
       rating: 5,
-      text: "Highly recommend this place for pet care in South Bangalore. The 24/7 availability is a blessing for pet parents. Very caring staff.",
+      text: "Excellent choice for pets with both medical care and grooming services under one roof. Very convenient location opposite DMart. Great experience!",
       avatar: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=200&fit=crop&crop=face"
     },
     {
-      name: "Arjun M",
+      name: "Ananya S",
       rating: 5,
-      text: "Best experience, value for money. The doctors are knowledgeable and treat pets with genuine care. My cat loves visiting here!",
+      text: "Reliable place for pet care and accessories. They have a good range of pet food and medicines too. My go-to store for all pet needs in the area.",
       avatar: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=200&h=200&fit=crop&crop=face"
     }
   ];
@@ -477,14 +488,14 @@ const GoogleReviewsSection = () => {
                 Google Reviews
               </h2>
               <p className="text-[#64748B] text-base md:text-lg">
-                Trusted by pet parents across BTM Layout
+                Trusted by pet parents across Bommanahalli
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 bg-white px-5 py-3 rounded-full shadow-lg border border-[#EAF2FF] hover:shadow-xl transition-shadow duration-300">
             <span className="text-yellow-500 text-xl">★</span>
-            <span className="text-2xl font-bold text-[#1A1A1A]">4.9</span>
+            <span className="text-2xl font-bold text-[#1A1A1A]">4.7</span>
             <div className="w-6 h-6">
               <svg viewBox="0 0 24 24" className="w-full h-full">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -493,7 +504,7 @@ const GoogleReviewsSection = () => {
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
               </svg>
             </div>
-            <span className="text-[#64748B] text-sm font-medium">370+ Ratings</span>
+            <span className="text-[#64748B] text-sm font-medium">584 Reviews</span>
           </div>
         </motion.div>
 
@@ -574,8 +585,8 @@ const AboutSection = () => {
           >
             <div className="rounded-3xl overflow-hidden shadow-xl">
               <img
-                src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=800&h=600&fit=crop"
-                alt="Veterinary team caring for pets"
+                src="https://images.pexels.com/photos/6235022/pexels-photo-6235022.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                alt="Veterinarian caring for pets at i-Vet"
                 className="w-full h-[450px] object-cover"
                 data-testid="about-image"
               />
@@ -589,13 +600,13 @@ const AboutSection = () => {
               About Us
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              About Cosmos Companion Care
+              About i-Vet Pet Clinic & Pet Store
             </h2>
             <p className="text-[#64748B] text-lg leading-relaxed mb-6">
-              At Cosmos Companion Care 24x7, we understand that your pets are family. Located in the heart of BTM Layout, Bengaluru, our veterinary hospital provides round-the-clock medical care with experienced doctors and modern facilities.
+              At i-Vet Pet Clinic & Pet Store, we're more than just a clinic – we're your complete pet care destination in Bommanahalli, Bengaluru. We offer trusted veterinary consultations, professional grooming services, and a fully-stocked pet store all under one roof.
             </p>
             <p className="text-[#64748B] text-lg leading-relaxed mb-8">
-              From routine wellness checkups to emergency treatments, our compassionate team is dedicated to ensuring your furry companions receive the best care possible. We've earned the trust of pet parents across South Bangalore through our commitment to excellence and genuine love for animals.
+              Whether you need medical care for your furry friend, a fresh grooming session, quality pet food, medicines, or the latest accessories – we've got you covered. Our experienced team is dedicated to providing compassionate care and helping local pet parents give their companions the best life possible.
             </p>
             <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-3">
@@ -604,16 +615,16 @@ const AboutSection = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-[#1A1A1A]">Experienced</div>
-                  <div className="text-sm text-[#64748B]">Doctors</div>
+                  <div className="text-sm text-[#64748B]">Veterinary Team</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-[#EAF2FF] flex items-center justify-center">
-                  <Clock className="w-6 h-6 text-[#1E5BBF]" />
+                  <ShoppingBag className="w-6 h-6 text-[#1E5BBF]" />
                 </div>
                 <div>
-                  <div className="font-semibold text-[#1A1A1A]">24/7</div>
-                  <div className="text-sm text-[#64748B]">Available</div>
+                  <div className="font-semibold text-[#1A1A1A]">One-Stop</div>
+                  <div className="text-sm text-[#64748B]">Pet Care Shop</div>
                 </div>
               </div>
             </div>
@@ -635,10 +646,10 @@ const ServicesSection = () => {
             What We Offer
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Our Veterinary Services
+            Our Services
           </h2>
           <p className="text-[#64748B] text-lg max-w-2xl mx-auto">
-            Comprehensive healthcare services for your beloved pets, available 24/7.
+            Complete pet care solutions from veterinary services to grooming and supplies.
           </p>
         </motion.div>
 
@@ -682,28 +693,28 @@ const WhyChooseUsSection = () => {
         {/* Header */}
         <motion.div {...fadeInUp} className="text-center mb-14 md:mb-20">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Why Choose Cosmos Companion Care?
+            Why Choose i-Vet Pet Clinic?
           </h2>
           <p className="text-[#64748B] text-base md:text-lg max-w-xl mx-auto mb-8">
-            Trusted 24/7 veterinary care with experienced doctors and modern facilities.
+            Your one-stop destination for complete pet care in Bommanahalli.
           </p>
           
           {/* Pill Badges */}
           <div className="flex flex-wrap justify-center gap-4">
             <div className="flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100">
               <span className="text-yellow-500 text-lg">★</span>
-              <span className="font-bold text-[#1A1A1A]">4.9</span>
+              <span className="font-bold text-[#1A1A1A]">4.7</span>
               <svg viewBox="0 0 24 24" className="w-5 h-5">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
               </svg>
-              <span className="text-[#1A1A1A] text-sm font-medium">370+ Ratings</span>
+              <span className="text-[#1A1A1A] text-sm font-medium">584 Reviews</span>
             </div>
             <div className="flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-gray-100">
-              <span className="font-bold text-[#1E5BBF]">24/7</span>
-              <span className="text-[#1A1A1A] text-sm font-medium">Emergency Support</span>
+              <span className="font-bold text-[#1E5BBF]">Trusted</span>
+              <span className="text-[#1A1A1A] text-sm font-medium">in Bommanahalli</span>
             </div>
           </div>
         </motion.div>
@@ -772,30 +783,30 @@ const WhyChooseUsSection = () => {
               {/* Orbit Items */}
               <div className="absolute flex flex-col items-center" style={{ left: '50%', top: '0', transform: 'translateX(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
-                  <Clock className="w-6 h-6 text-[#D97706]" />
+                  <ShoppingBag className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">24/7<br/>Support</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">One-Stop<br/>Solution</p>
               </div>
 
               <div className="absolute flex flex-col items-center" style={{ right: '0', top: '50%', transform: 'translateY(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
                   <Users className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Experienced<br/>Doctors</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Experienced<br/>Vets</p>
               </div>
 
               <div className="absolute flex flex-col items-center" style={{ left: '50%', bottom: '0', transform: 'translateX(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
-                  <Heart className="w-6 h-6 text-[#D97706]" />
+                  <Scissors className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Compassionate<br/>Care</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Grooming<br/>Services</p>
               </div>
 
               <div className="absolute flex flex-col items-center" style={{ left: '0', top: '50%', transform: 'translateY(-50%)' }}>
                 <div className="w-14 h-14 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-xl flex items-center justify-center shadow-sm">
                   <MapPin className="w-6 h-6 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">BTM Layout<br/>Location</p>
+                <p className="text-xs text-center text-[#1A1A1A] font-medium mt-2 leading-tight">Bommanahalli<br/>Location</p>
               </div>
             </div>
           </motion.div>
@@ -817,7 +828,7 @@ const WhyChooseUsSection = () => {
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
                 <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(-2deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    <span className="font-bold">Round-the-clock emergency</span> veterinary support
+                    <span className="font-bold">One-stop pet care</span> – clinic, grooming & store
                   </p>
                 </div>
               </div>
@@ -826,7 +837,7 @@ const WhyChooseUsSection = () => {
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
                 <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(2deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    <span className="font-bold">Advanced medical facilities</span> and diagnostics
+                    <span className="font-bold">Experienced veterinary</span> support you can trust
                   </p>
                 </div>
               </div>
@@ -835,7 +846,7 @@ const WhyChooseUsSection = () => {
                 <div className="w-3 h-3 rounded-full border-2 border-[#1E5BBF] bg-white flex-shrink-0" />
                 <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] flex-1" style={{ transform: 'rotate(-1deg)' }}>
                   <p className="text-[#1A1A1A] text-sm leading-relaxed">
-                    <span className="font-bold">Trusted by 370+</span> pet parents in BTM Layout
+                    <span className="font-bold">Trusted by 584+</span> pet parents in Bommanahalli
                   </p>
                 </div>
               </div>
@@ -850,9 +861,9 @@ const WhyChooseUsSection = () => {
 // Gallery Section
 const GallerySection = () => {
   const galleryImages = [
-    { src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=300&fit=crop", alt: "Clinic Interior", label: "Modern Facility" },
-    { src: "https://images.unsplash.com/photo-1612531386530-97286d97c2d2?w=400&h=300&fit=crop", alt: "Treatment Area", label: "Treatment Room" },
-    { src: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=400&h=300&fit=crop", alt: "Vet with Pet", label: "Expert Care" },
+    { src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=300&fit=crop", alt: "Clinic Interior", label: "Modern Clinic" },
+    { src: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=400&h=300&fit=crop", alt: "Pet Grooming", label: "Grooming Space" },
+    { src: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop", alt: "Pet Products", label: "Pet Store" },
     { src: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&h=300&fit=crop", alt: "Happy Pets", label: "Happy Patients" },
   ];
 
@@ -861,13 +872,13 @@ const GallerySection = () => {
       <div className="container-custom">
         <motion.div {...fadeInUp} className="text-center mb-12">
           <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-6">
-            Our Clinic
+            Our Space
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Clinic Highlights
+            Clinic & Store Highlights
           </h2>
           <p className="text-[#64748B] text-lg max-w-2xl mx-auto">
-            Take a look inside our modern veterinary facility in BTM Layout.
+            Take a look at our clinic, grooming area, and pet store in Bommanahalli.
           </p>
         </motion.div>
 
@@ -919,11 +930,11 @@ const AppointmentSection = () => {
     setIsSubmitting(true);
     try {
       await axios.post(`${API}/appointments`, data);
-      toast.success("Appointment booked successfully! We'll contact you soon.");
+      toast.success("Appointment request submitted! We'll contact you soon.");
       reset();
       setDate(null);
     } catch (error) {
-      toast.error("Failed to book appointment. Please try again.");
+      toast.error("Failed to submit request. Please try again.");
       console.error(error);
     } finally {
       setIsSubmitting(false);
@@ -935,13 +946,13 @@ const AppointmentSection = () => {
       <div className="container-custom">
         <motion.div {...fadeInUp} className="text-center mb-10 lg:text-left lg:ml-[35%]">
           <span className="inline-block px-4 py-2 bg-[#EAF2FF] text-[#1E5BBF] rounded-full text-sm font-medium mb-5">
-            Get Started
+            Get In Touch
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Book an Appointment
+            Request an Appointment
           </h2>
           <p className="text-[#64748B] text-base md:text-lg">
-            Schedule a visit for your pet. We're available 24/7.
+            Fill out the form and we'll get back to you shortly.
           </p>
         </motion.div>
 
@@ -979,7 +990,7 @@ const AppointmentSection = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-[#1A1A1A] mb-2">Phone Number *</label>
-                  <Input {...register("phone")} placeholder="07676 53305" className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white" data-testid="input-phone" />
+                  <Input {...register("phone")} placeholder="076768 15571" className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white" data-testid="input-phone" />
                   {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>}
                 </div>
 
@@ -1006,12 +1017,12 @@ const AppointmentSection = () => {
                       <SelectValue placeholder="Select service" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="checkup">General Checkup</SelectItem>
-                      <SelectItem value="vaccination">Vaccination</SelectItem>
-                      <SelectItem value="diagnostics">Diagnostics</SelectItem>
-                      <SelectItem value="emergency">Emergency Care</SelectItem>
-                      <SelectItem value="surgery">Surgery</SelectItem>
-                      <SelectItem value="preventive">Preventive Care</SelectItem>
+                      <SelectItem value="consultation">Veterinary Consultation</SelectItem>
+                      <SelectItem value="vaccination">Vaccinations & Treatments</SelectItem>
+                      <SelectItem value="grooming">Pet Grooming</SelectItem>
+                      <SelectItem value="food">Pet Food & Nutrition</SelectItem>
+                      <SelectItem value="accessories">Pet Accessories</SelectItem>
+                      <SelectItem value="medicines">Medicines & Health Support</SelectItem>
                     </SelectContent>
                   </Select>
                   {errors.service && <p className="text-red-500 text-sm mt-1">{errors.service.message}</p>}
@@ -1057,7 +1068,7 @@ const AppointmentSection = () => {
               </div>
 
               <Button type="submit" className="w-full md:w-auto md:px-10 bg-[#1E5BBF] hover:bg-[#164A99] text-white py-3 rounded-full font-medium" disabled={isSubmitting} data-testid="submit-appointment">
-                {isSubmitting ? "Submitting..." : "Book Appointment"}
+                {isSubmitting ? "Submitting..." : "Submit Request"}
               </Button>
             </form>
           </motion.div>
@@ -1078,10 +1089,10 @@ const ContactSection = () => {
               Visit Us
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1A1A1A] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Contact Us
+              Contact i-Vet Pet Clinic
             </h2>
             <p className="text-[#64748B] text-lg mb-8">
-              We're here for your pets 24/7. Visit us in BTM Layout or give us a call anytime.
+              Visit us in Bommanahalli for all your pet care needs – veterinary services, grooming, food, accessories, and more!
             </p>
 
             <div className="space-y-6">
@@ -1116,16 +1127,16 @@ const ContactSection = () => {
               </div>
 
               <div className="flex gap-4 mt-8">
-                <a href="#appointment">
-                  <Button className="btn-primary flex items-center gap-2">
-                    Book Appointment
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
-                </a>
                 <a href={`tel:${contactInfo.phone}`}>
-                  <Button className="btn-outline flex items-center gap-2">
+                  <Button className="btn-primary flex items-center gap-2">
                     <Phone className="w-4 h-4" />
                     Call Now
+                  </Button>
+                </a>
+                <a href={contactInfo.directionsUrl} target="_blank" rel="noopener noreferrer">
+                  <Button className="btn-outline flex items-center gap-2">
+                    <Navigation className="w-4 h-4" />
+                    Get Directions
                   </Button>
                 </a>
               </div>
@@ -1140,14 +1151,14 @@ const ContactSection = () => {
             className="rounded-3xl overflow-hidden shadow-xl h-[400px] lg:h-full min-h-[400px]"
           >
             <iframe
-              src="https://maps.google.com/maps?q=Cosmos+Companion+Care+BTM+Layout+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=i-Vet+Pet+Clinic+Bommanahalli+Devarachikkanahalli+Main+Rd+Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Clinic Location"
+              title="i-Vet Pet Clinic Location"
               data-testid="google-map"
             />
           </motion.div>
@@ -1166,7 +1177,7 @@ const Footer = () => {
     { name: "Contact", href: "#contact" },
   ];
 
-  const serviceLinks = ["General Checkups", "Vaccinations", "Emergency Care", "Surgery"];
+  const serviceLinks = ["Veterinary Consultations", "Pet Grooming", "Pet Food & Nutrition", "Pet Accessories"];
 
   return (
     <footer className="bg-[#1E5BBF] text-white py-16 relative overflow-hidden" data-testid="footer">
@@ -1180,11 +1191,11 @@ const Footer = () => {
                 <Heart className="w-6 h-6 text-[#1E5BBF]" />
               </div>
               <span className="text-lg font-bold" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Cosmos Companion Care
+                i-Vet Pet Clinic & Pet Store
               </span>
             </div>
             <p className="text-white/80 text-sm leading-relaxed">
-              24/7 veterinary care in BTM Layout, Bengaluru. Expert doctors, emergency support, and compassionate treatment for your beloved pets.
+              Your one-stop destination for pet care in Bommanahalli, Bengaluru. Veterinary services, grooming, pet food, medicines, and accessories – all under one roof.
             </p>
           </div>
 
@@ -1237,7 +1248,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/20 mt-12 pt-8 text-center">
-          <p className="text-white/80 text-sm">© 2026 Cosmos Companion Care 24x7. All Rights Reserved.</p>
+          <p className="text-white/80 text-sm">© 2025 i-Vet Pet Clinic & Pet Store. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

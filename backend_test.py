@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 import json
 
 class VeterinaryClinicAPITester:
-    def __init__(self, base_url="https://paw-care-premium.preview.emergentagent.com"):
+    def __init__(self, base_url="https://ivet-pet-clinic.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
