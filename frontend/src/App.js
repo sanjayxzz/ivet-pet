@@ -210,11 +210,13 @@ const Navbar = () => {
       <div className="container-custom py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-3" data-testid="logo">
-            <div className="w-10 h-10 rounded-xl bg-[#1E5BBF] flex items-center justify-center">
-              <Heart className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-lg md:text-xl font-bold text-[#1A1A1A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <a href="#home" className="flex items-center gap-2" data-testid="logo">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_ivet-pet-clinic/artifacts/ialwuor6_i-Vet_Pet_Clinic__1688126017435-removebg-preview.png" 
+              alt="i-Vet Pet Clinic Logo" 
+              className="w-12 h-12 md:w-14 md:h-14 object-contain"
+            />
+            <span className="text-lg md:text-xl font-bold text-[#1A1A1A] hidden sm:inline" style={{ fontFamily: 'Poppins, sans-serif' }}>
               i-Vet Pet Clinic & Pet Store
             </span>
           </a>
@@ -1187,9 +1189,11 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                <Heart className="w-6 h-6 text-[#1E5BBF]" />
-              </div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_ivet-pet-clinic/artifacts/ialwuor6_i-Vet_Pet_Clinic__1688126017435-removebg-preview.png" 
+                alt="i-Vet Pet Clinic Logo" 
+                className="w-14 h-14 object-contain bg-white rounded-full p-1"
+              />
               <span className="text-lg font-bold" style={{ fontFamily: 'Poppins, sans-serif' }}>
                 i-Vet Pet Clinic & Pet Store
               </span>
