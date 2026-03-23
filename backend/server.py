@@ -64,7 +64,7 @@ class Appointment(BaseModel):
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Renee Vet Hospital API"}
+    return {"message": "The Urban Pet API"}
 
 
 @api_router.post("/status", response_model=StatusCheck)
